@@ -1,14 +1,20 @@
-# synesis-graph: Universal Graph Pipeline
+# synesis-graph
 
-[![Synesis](https://img.shields.io/badge/Synesis-Language-blue?style=for-the-badge)](https://synesis-lang.github.io/synesis-docs) ![Python](https://img.shields.io/badge/Python-3.10%2B-yellow?style=for-the-badge) ![Backends](https://img.shields.io/badge/Backends-Neo4j%20%7C%20ArcadeDB%20%7C%20HTML-blueviolet?style=for-the-badge) ![License](https://img.shields.io/badge/License-AGPL%20v3%20%2B%20exception-green?style=for-the-badge)
+**Knowledge graph materialization for Synesis.**
 
-> **Transform your qualitative research into a living, navigable Knowledge Graph ready for AI (GraphRAG).**
+[Synesis](https://synesis-lang.org) is an open declarative language for knowledge produced by people or by AI: you declare your project's rules, and the compiler checks every representation against them and produces traceable structures for analysis, graphs and AI applications.
 
-**Language:** [English](README.md) | [Portugues](README.pt.md)
+synesis-graph takes a compiled Synesis project and materializes it as a graph: sources, items,
+concepts, topics and relations become nodes and edges, and every edge keeps the trail back to the
+annotation and source it came from. The graph lives in a database for queries, network metrics,
+semantic search and GraphRAG, and can be served to AI agents over MCP.
 
-**Documentation:** [Synesis Language Docs](https://synesis-lang.github.io/synesis-docs)
+[![PyPI version](https://img.shields.io/pypi/v/synesis-graph)](https://pypi.org/project/synesis-graph/)
+[![Python 3.10+](https://img.shields.io/pypi/pyversions/synesis-graph)](https://pypi.org/project/synesis-graph/)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3%20%2B%20exception-blue.svg)](LICENSE)
 
-This repository contains the official pipeline from the **Synesis** language to graph representations. It acts as a bridge between structured human analysis (`.syn` files) and computational intelligence, enabling MCP Agents and Data Science algorithms to interact with your research.
+**Language:** [English](README.md) | [Português](README.pt.md) ·
+**Documentation:** [synesis-lang.org](https://synesis-lang.org/en/)
 
 Three backends ship today — **Neo4j** and **ArcadeDB** (property graphs) and **HTML** (self-contained interactive visualization). All are built on the same `BackendAdapter` contract, so support for further graph databases can be added without touching the pipeline.
 
@@ -657,6 +663,23 @@ graph TD
         MCP <-->|Queries| LLM
     end
 ```
+
+---
+
+## Synesis ecosystem
+
+| Module | Role | Repository |
+|---|---|---|
+| Compiler | Validates a project against its template and exports the knowledge | [synesis](https://github.com/synesis-lang/synesis) |
+| Coder | Method-guided AI extraction; agents drive it over MCP | [synesis-coder](https://github.com/synesis-lang/synesis-coder) |
+| Skill | The assistant: teaches the language and runs a project with you, in Claude or OpenCode | [synesis-skill](https://github.com/synesis-lang/synesis-skill) |
+| **Graph** ← you are here | Materializes the knowledge in graph databases for queries, metrics and AI agents | [synesis-graph](https://github.com/synesis-lang/synesis-graph) |
+| Explorer | VS Code extension: editing, validation, conceptual navigation, relation views | [synesis-vscode](https://github.com/synesis-lang/synesis-vscode) |
+| LSP | Language server: the compiler's diagnostics in any editor | [synesis-lsp](https://github.com/synesis-lang/synesis-lsp) |
+| Help | Offline language reference for people and agents | [synesis-help](https://github.com/synesis-lang/synesis-help) |
+| Zotero | Sources, highlights and notes enter the project | [zotero-synesis-export](https://github.com/synesis-lang/zotero-synesis-export) |
+
+Website: [synesis-lang.org](https://synesis-lang.org) · Documentation: [English](https://synesis-lang.org/en/) · [Português](https://synesis-lang.org/pt/) · Examples: [case-studies](https://github.com/synesis-lang/case-studies)
 
 ---
 
