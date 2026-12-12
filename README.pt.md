@@ -1,14 +1,12 @@
-# synesis-graph: Pipeline Universal de Grafos
+# synesis-graph
 
-[![Synesis](https://img.shields.io/badge/Synesis-Language-blue?style=for-the-badge)](https://synesis-lang.github.io/synesis-docs) ![Python](https://img.shields.io/badge/Python-3.10%2B-yellow?style=for-the-badge) ![Backends](https://img.shields.io/badge/Backends-Neo4j%20%7C%20HTML-blueviolet?style=for-the-badge) ![License](https://img.shields.io/badge/License-AGPL%20v3%20%2B%20exception-green?style=for-the-badge)
+**Materialização de grafos de conhecimento para Synesis.**
 
-> **Transforme sua pesquisa qualitativa em um Grafo de Conhecimento vivo, navegável e pronto para IA (GraphRAG).**
+[Synesis](https://synesis-lang.org) é uma linguagem declarativa aberta para o conhecimento produzido por pessoas ou por IA: você declara as regras do projeto, e o compilador confere cada representação contra elas e produz estruturas rastreáveis para análise, grafos e aplicações de IA.
 
-**Idioma:** [English](README.md) | [Português](README.pt.md)
+O synesis-graph recebe um projeto Synesis compilado e o materializa como grafo: fontes, itens, conceitos, tópicos e relações viram nós e arestas, e cada aresta guarda o caminho de volta até a anotação e a fonte de onde veio. O grafo fica num banco de dados para consultas, métricas de rede, busca semântica e GraphRAG, e pode ser servido a agentes de IA via MCP.
 
-**Documentação:** [Synesis Language Docs](https://synesis-lang.github.io/synesis-docs)
-
-Este repositório contém o pipeline oficial da linguagem **Synesis** para representações em grafo. Ele atua como uma ponte entre a análise humana estruturada (arquivos `.syn`) e a inteligência computacional, permitindo que Agentes MCP e algoritmos de Data Science interajam com sua pesquisa.
+**Idioma:** [English](README.md) | [Português](README.pt.md) · **Documentação:** [synesis-lang.org](https://synesis-lang.org/pt/)
 
 Três backends acompanham esta versão — **Neo4j** e **ArcadeDB** (property graphs) e **HTML** (visualização interativa autocontida). Todos são construídos sobre o mesmo contrato `BackendAdapter`, então o suporte a outros bancos de grafos pode ser acrescentado sem tocar no pipeline.
 
