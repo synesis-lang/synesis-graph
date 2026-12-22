@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed — hyperedge ids of ITEMs with a label (SEP-0004)
+
+- In the HTML, `s1.a_b` and `s1_a.b` both became the hyperedge id `s1_a_b`. Each
+  labelled ITEM now has its own: `smith2024.q7k2` is `smith2024__q7k2`. The id of
+  an ITEM without a label does not change (`smith2024_item0002`).
+
 ## [0.13.1] - 2026-11-23
 
 ### Fixed — relative paths coming from the compiler (C-3 of synesis)
