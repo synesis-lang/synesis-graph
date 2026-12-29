@@ -11,6 +11,14 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ---
 
+## [Unreleased]
+
+### Corrigido — ids de hiperaresta de ITEMs com rótulo (SEP-0004)
+
+- No HTML, `s1.a_b` e `s1_a.b` viravam o mesmo id de hiperaresta, `s1_a_b`. Agora
+  cada ITEM com rótulo tem o seu: `smith2024.q7k2` é `smith2024__q7k2`. O id de um
+  ITEM sem rótulo não muda (`smith2024_item0002`).
+
 ## [0.13.1] - 2026-11-23
 
 ### Corrigido — caminho relativo vindo do compilador (C-3 do synesis)

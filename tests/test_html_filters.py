@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import re
+from itertools import product
+
 from synesis_graph.backends.html import (
     _html_apply_filters,
     _html_build_hyperedges,
@@ -334,3 +337,64 @@ class TestHtmlBuildHyperedges:
         kept = {"A", "B"}
         hyperedges = _html_build_hyperedges(payload, kept, max_hyperedges=10)
         assert len(hyperedges) == 0
+
+
+# ---------------------------------------------------------------------------
+# Hyperedge ids
+# ---------------------------------------------------------------------------
+
+
+def _hyperedge_ids(corpus_ids: list[str]) -> dict[str, str]:
+    """{ITEM id: hyperedge id}, from ITEMs with two chains (three concepts) each."""
+    rows = [(cid, f"{cid}_n{n:04d}") for cid in corpus_ids for n in (1, 2)]
+    payload = _make_payload(
+        items=[{"item_id": iid, "citation": "q", "description": cid} for cid, iid in rows],
+        from_source=[{"item_id": iid, "ref": "s1"} for _, iid in rows],
+        chains=[
+            {"item_id": iid, "source": f"C{iid[-1]}", "target": "C3", "type": "CAUSES"}
+            for _, iid in rows
+        ],
+        graph_fields=[],
+    )
+    hyperedges = _html_build_hyperedges(payload, {"C1", "C2", "C3"}, max_hyperedges=10**6)
+    assert len(hyperedges) == len(corpus_ids)
+    return {h["label"]: h["id"] for h in hyperedges}
+
+
+class TestHyperedgeIds:
+    def test_labelled_items_with_the_same_slug(self):
+        ids = _hyperedge_ids(["s1.a_b", "s1_a.b", "s1.a-b", "s1.a_b_", "s1-a.b"])
+        assert len(set(ids.values())) == 5
+
+    def test_label_that_looks_like_a_position(self):
+        ids = _hyperedge_ids(["s1.item0002", "s1_item0002"])
+        assert ids["s1_item0002"] == "s1_item0002"
+        assert ids["s1.item0002"] != "s1_item0002"
+
+    def test_label_that_looks_like_a_chain_suffix(self):
+        ids = _hyperedge_ids(["s1.a", "s1.a_n0001"])
+        assert ids["s1.a"] != ids["s1.a_n0001"]
+
+    def test_every_short_ref_and_label(self):
+        names = ["a" + "".join(t) for n in range(4) for t in product("a_-", repeat=n)]
+        labelled = [f"{ref}.{label}" for ref in names for label in names]
+        by_position = [f"{ref}_item0001" for ref in names]
+        ids = _hyperedge_ids(labelled + by_position)
+        new = {ids[cid] for cid in labelled}
+        assert len(new) == len(labelled)
+        assert not new & {ids[cid] for cid in by_position}
+        assert all(re.fullmatch(r"[a-z][a-z0-9_]*", i) for i in new)
+
+    def test_id_does_not_depend_on_the_other_items(self):
+        together = _hyperedge_ids(["s1.a_b", "s1_a.b", "s1_item0003"])
+        for corpus_id, hyperedge_id in together.items():
+            assert _hyperedge_ids([corpus_id]) == {corpus_id: hyperedge_id}
+
+    def test_plain_ref_and_label_stay_readable(self):
+        assert _hyperedge_ids(["smith2024.q7k2"]) == {"smith2024.q7k2": "smith2024__q7k2"}
+
+    def test_items_without_label_keep_their_id(self):
+        assert _hyperedge_ids(["smith2024_item0002", "smith-2024_item0001"]) == {
+            "smith2024_item0002": "smith2024_item0002",
+            "smith-2024_item0001": "smith_2024_item0001",
+        }

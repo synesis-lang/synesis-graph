@@ -60,6 +60,20 @@ def _html_slug(name: str) -> str:
     return slug or "node"
 
 
+def _html_hyperedge_id(corpus_id: str) -> str:
+    """Creates the ID of a hyperedge, from the id of its ITEM alone.
+
+    Without an ITEM label (`s1_item0002`) it is the slug. With one (`s1.q7k2`), the slug
+    would be the same for `s1.a_b` and `s1_a.b`, so nothing is merged: the dot becomes
+    `__`, which no slug has, and any other symbol its hex code between underscores.
+    """
+    if "." not in corpus_id:
+        return _html_slug(corpus_id)
+    return re.sub(
+        r"[^a-z0-9]", lambda m: "__" if m[0] == "." else f"_{ord(m[0]):x}_", corpus_id
+    )
+
+
 def _html_apply_filters(
     payload: GraphPayload,
     min_frequency: int,
@@ -225,7 +239,7 @@ def _html_build_hyperedges(
     _sm = slug_map or {}
     return [
         {
-            "id": _html_slug(cand["corpus_id"]),
+            "id": _html_hyperedge_id(cand["corpus_id"]),
             "label": cand["label"],
             "nodes": [_sm.get(c, _html_slug(c)) for c in cand["concepts"]],
             "relation": "RELATES_TO",
